@@ -12,7 +12,7 @@ function row(method: EvalRow['method'], id: string, wrong: number, filled: numbe
 }
 describe('harmful errors, denominators and cluster uncertainty', () => {
   it('separates wrong/all-labelled, wrong/all-filled and abstention including unresolved truth', () => {
-    const actual = Object.fromEntries(FIELD_KEYS.map((key) => [key, { field: key, state: 'missing', candidates: [], reasons: [] }])) as Record<FieldKey, GroundedField>;
+    const actual = Object.fromEntries(FIELD_KEYS.map((key) => [key, { field: key, state: 'missing', candidates: [], reasons: [] }])) as unknown as Record<FieldKey, GroundedField>;
     actual.landlord = { ...actual.landlord, state: 'valid', value: 'Aster Vale' }; actual.monthly_rent = { ...actual.monthly_rent, state: 'valid', value: 130000 };
     const scored = fieldCounts(scenario, actual, FIELD_KEYS), r = rates(scored.counts);
     expect(scored.counts).toMatchObject({ labelled: 3, filled: 2, correct: 1, wrong: 1, abstained: 1, state_correct: 2 });

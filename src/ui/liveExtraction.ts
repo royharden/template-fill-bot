@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { IntakeMessageInput, MatterState } from '../core/index.ts';
 import { canonicalJson } from '../core/index.ts';
-import { SupabaseStore } from '../store/SupabaseStore.ts';
+import type { SupabaseStore } from '../store/SupabaseStore.ts';
 import { validateMatterState } from '../store/jsonImportExport.ts';
 
 export function createLiveExtraction(client: SupabaseClient, store: SupabaseStore, uuid: () => string = () => crypto.randomUUID()) {

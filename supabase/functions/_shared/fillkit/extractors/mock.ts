@@ -37,7 +37,8 @@ export function createMockExtractor(
   const list: readonly MockFixture[] = Array.isArray(fixtures) ? fixtures : [fixtures as MockFixture];
   return {
     method: 'mock',
-    extract(_intake: IntakeLike, _fieldSpecs: readonly FieldSpec[], _candidates: AllCandidates): Promise<unknown> {
+    extract(intake: IntakeLike, fieldSpecs: readonly FieldSpec[], candidates: AllCandidates): Promise<unknown> {
+      void intake; void fieldSpecs; void candidates;
       const fixture = list.find((f) => f.scenario_id === scenarioId);
       if (fixture === undefined) return Promise.reject(new MockFixtureError('scenario_not_found'));
       if (!Object.prototype.hasOwnProperty.call(fixture.mock_outputs, replays)) {

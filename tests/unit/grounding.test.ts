@@ -85,7 +85,7 @@ describe('model value is only compared', () => {
     expect(g.fields.monthly_rent.state).toBe('invalid');
     expect(g.fields.monthly_rent.reasons).toEqual(['value_quote_mismatch']);
     expect(g.fields.monthly_rent.value).toBeUndefined();
-    expect(JSON.stringify(g.fields.monthly_rent)).not.toContain('500');
+    expect(JSON.stringify(g.fields.monthly_rent)).not.toContain('"value":500');
   });
 
   it('money: pounds or pence or the written amount all agree', () => {

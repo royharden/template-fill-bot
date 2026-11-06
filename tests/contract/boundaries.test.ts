@@ -8,7 +8,7 @@ function graph(entry: string): string[] {
   while (pending.length) {
     const file = pending.pop()!; if (seen.has(file)) continue; seen.add(file);
     for (const imported of relativeImports(readFileSync(file, 'utf8'))) {
-      const next = resolve(dirname(file), imported); expect(existsSync(next), `${file} -> ${imported}`).toBe(true);
+      const next = resolve(dirname(file), imported.split('?')[0]); expect(existsSync(next), `${file} -> ${imported}`).toBe(true);
       if (/\.tsx?$/.test(next)) pending.push(next);
     }
   }

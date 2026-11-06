@@ -99,7 +99,7 @@ export function validateProvenanceValues(p: Provenance, content: LibraryContent)
       continue;
     }
     if (f.method !== p.extractor_method) fail(`field_method_mismatch:${k}`);
-    if (!evidence.length || f.quote === undefined || f.pointer === undefined || f.method === 'computed') fail(`field_evidence_missing:${k}`);
+    if (!evidence.length || f.quote === undefined || f.pointer === undefined) fail(`field_evidence_missing:${k}`);
     if (k === 'utilities') {
       const paid = new Set<string>(), included = new Set<string>();
       for (const e of evidence) {

@@ -70,7 +70,7 @@ describe('M4 approval and download binding (source only)', () => {
     const altered = { ...bundle,files:{...bundle.files,'agreement.docx':bundle.files['agreement.docx'].slice()} }; altered.files['agreement.docx'][100] ^= 1;
     await expect(approvedDownload(store,'invented-matter',altered,'agreement.docx',opts)).rejects.toMatchObject({code:'gate_failed'});
     await expect(approveBundle(store,'other',bundle,'Demo user',opts)).rejects.toMatchObject({code:'gate_failed'});
-    const missing: Store = { ...store, getState:async()=>null } as Store;
+    const missing: Store = { ...store, getState:async()=>null } as unknown as Store;
     await expect(approvedDownload(missing,'invented-matter',bundle,'agreement.md',opts)).rejects.toMatchObject({code:'missing_state'});
     await expect(approvedDownload(store,'invented-matter',bundle,'agreement.md',{lock:{status:'UNLOCKED',note:'new version'}})).rejects.toMatchObject({code:'gate_failed'});
   });

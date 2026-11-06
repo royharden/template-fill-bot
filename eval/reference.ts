@@ -17,7 +17,7 @@ export function renderedWhitelist(scenario: GoldScenario): string[] {
   const fields = Object.fromEntries(FIELD_KEYS.map((key) => {
     const label = scenario.expected.fields[key];
     return [key, { field: key, state: label?.state ?? 'missing', ...(label?.value === undefined ? {} : { value: label.value }), candidates: [], reasons: [] }];
-  })) as Record<FieldKey, GroundedField>;
+  })) as unknown as Record<FieldKey, GroundedField>;
   return LIBRARY_CONTENT.clauses.flatMap((clause) => {
     try { return [clauseSegments(LIBRARY_CONTENT, clause, fields).map((s) => s.text).join('')]; } catch { return []; }
   });
