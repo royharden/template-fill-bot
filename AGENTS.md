@@ -1,10 +1,12 @@
 # Agent instructions: template-fill-bot (inner product repo)
 
-This is the product repository for logical project `bolt-template-fill-bot`. The outer shell in the parent directory holds plans, STATUS, and agent notes. It is not this Git repository. Older outer text that says this repo has no remote is historical. Do not push, change `origin`, or initialize another repository. Do not copy private transcripts, credentials, or `.chatexports` into this tree.
+Start at [START.md](START.md). Identity, ownership, and remaining limits are in [docs/PHASE-B-HANDOFF.md](docs/PHASE-B-HANDOFF.md).
+
+This is the product repository for logical project `bolt-template-fill-bot`. The outer shell in the parent directory holds plans, STATUS, and agent notes. It is not this Git repository. Older outer text that says this repo has no remote is historical. Do not push, change `origin`, or initialize another repository. Do not copy private transcripts, credentials, or `.chatexports` into this tree. Exact-session autosave writes HTML and Markdown to the outer shell `C:\Users\Roy Harden\OneDrive\PJ-OD\Bolt.New\template-fill-bot\.chatexports`. This Factory seat also writes the same session to `C:\Users\Roy Harden\OneDrive\PJ-OD\SoftwareFactory\.chatexports`.
 
 ## Current work
 
-The local activation slice is `gdl19-activation-001`. Its report is SoftwareFactory `.agent-work/parts89/GDL19-template-fill-bot/REPORT.md`. Hands, Seats, PracticeHub, and SeniorSocial are outside this project.
+The local activation slice is `gdl19-activation-001`. Its report is SoftwareFactory `.agent-work/parts89/GDL19-template-fill-bot/REPORT.md`. Phase B work `template-fill-phase-b-001` is the short handoff in `docs/PHASE-B-HANDOFF.md`. Hands, Seats, PracticeHub, and SeniorSocial are outside this project.
 
 The 2026-10-24 Dirty Mode paragraph below stays historical construction policy. This slice ran a local install, `npm ci`, typecheck, lint, test, and build. It does not relabel older unverified records. It does not authorize `npm run eval`, heldout runs, live or paid model calls, Deno deploy, Supabase, browser gold, or a dev server.
 
@@ -41,7 +43,10 @@ reporting, and at the next available execution step when the last verified expor
 is older than 10 minutes (configurable). On a user status request, refresh if stale.
 
     xexport current --source <claude|codex|cursor|grok|antigravity> --session-id "<exact own session id>" \
-        --format html --mode append --out "C:\Users\Roy Harden\OneDrive\PJ-OD\SoftwareFactory\.chatexports"
+        --format both --mode append --out "C:\Users\Roy Harden\OneDrive\PJ-OD\Bolt.New\template-fill-bot\.chatexports"
+
+    xexport current --source <claude|codex|cursor|grok|antigravity> --session-id "<exact own session id>" \
+        --format both --mode append --out "C:\Users\Roy Harden\OneDrive\PJ-OD\SoftwareFactory\.chatexports"
 
 - Session id: `CODEX_THREAD_ID` (Codex), `CURSOR_CONVERSATION_ID` (Cursor),
   `CLAUDE_CODE_SESSION_ID` (Claude Code), `GROK_SESSION_ID` (Grok),
@@ -58,7 +63,8 @@ is older than 10 minutes (configurable). On a user status request, refresh if st
   guards. It is not literal line appending; unchanged content is a no-op. Preserve
   guard warnings verbatim, protected originals, and any companion's provenance.
 - For children, require xexport **0.2.2+** on Codex. Parent-driven export is:
-  `xexport subagents --source <claude|codex|cursor|grok|antigravity> --session-id "<exact parent id>" --format html --mode append --out "C:\Users\Roy Harden\OneDrive\PJ-OD\SoftwareFactory\.chatexports"`.
+  `xexport subagents --source <claude|codex|cursor|grok|antigravity> --session-id "<exact parent id>" --format both --mode append --out "C:\Users\Roy Harden\OneDrive\PJ-OD\Bolt.New\template-fill-bot\.chatexports"`.
+  Repeat that command with `--out "C:\Users\Roy Harden\OneDrive\PJ-OD\SoftwareFactory\.chatexports"` for the Factory copy.
   Codex discovery includes direct children only; run again for each child with
   children of its own. Verify each returned ID against the explicitly linked child.
 - Native Codex children may self-export when runtime `CODEX_THREAD_ID` matches
