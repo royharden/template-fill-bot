@@ -9,7 +9,7 @@ const all = [matters, approvals, usage].join('\n');
 describe('authored SQL boundary declarations (static only)', () => {
   it('enables RLS on every declared table and pins search_path on every function', () => {
     for (const match of all.matchAll(/create table public\.([a-z_]+)/g)) expect(all).toContain(`alter table public.${match[1]} enable row level security`);
-    const functions = [...all.matchAll(/create function public\.([a-z_]+)[\s\S]*?\$\$;/g)];
+    const functions = [...all.matchAll(/create function public\.([a-z0-9_]+)[\s\S]*?\$\$;/g)];
     expect(functions.length).toBeGreaterThan(8);
     for (const match of functions) { expect(match[0]).toContain("set search_path = ''"); expect(all).toContain(`revoke execute on function public.${match[1]}(`); }
   });

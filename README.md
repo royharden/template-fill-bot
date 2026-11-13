@@ -2,7 +2,13 @@
 
 > Illustrative jurisdiction: every legal rule and notice period is an invented example, not any real law. Agreements are drafts, not legal advice.
 
+## Current local journey (2026-11-12)
+
+SoftwareFactory release 0.1.1. Dirty Mode is off for the bounded keyless journey. `npm install`, `npm run lock` from the existing self-authored library, `npm test`, and `npm run demo` have run. The committed lock is LOCKED. `package-lock.json` is present. Paid providers, hosted database, push, Bolt import, Word/LibreOffice, and the browser walkthrough are still not authorized. Continue from the outer `START.md`.
+
 ## Construction status
+
+Historical 2026-10-24 record. The "nothing has run" and "UNLOCKED" sentences below described construction and are not the current runtime state.
 
 The source implementation is complete for the Dirty Mode construction phase. It has received separate static milestone reviews. No dependency install, application/demo execution, generator, evaluation, test suite, build, provider request, migration or deployment has run. Construction used source inspection and parse-only checks; JSX and SQL received manual inspection.
 
