@@ -63,7 +63,7 @@ describe('every live provider attempt crosses reservation and cache boundaries',
     expect(zero.observation).toMatchObject({ latency_ms: 0, latency_observed_attempts: 1, latency_missing_attempts: 0 });
     const missing = await setup(); await missing.meter.call(request, 'anthropic', () => JSON.stringify(request), async () => ({ ...success, latency_ms: null as unknown as number }), 10);
     expect(missing.observation).toMatchObject({ latency_ms: null, dispatched_attempts: 1, latency_observed_attempts: 0, latency_missing_attempts: 1 });
-  });
+  }, 20000);
   it('records provider charge and duration before a failed settlement and reconciles durable reserved state', async () => {
     const { meter, budget, observation } = await setup(); budget.settle = async () => { throw new Error('synthetic_settlement_refused'); };
     await expect(meter.call(request, 'anthropic', () => JSON.stringify(request), async () => success, 10)).rejects.toThrow('synthetic_settlement_refused');

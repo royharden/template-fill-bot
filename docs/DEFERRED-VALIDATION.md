@@ -1,5 +1,7 @@
 # Deferred validation
 
+Current (2026-11-12): Dirty Mode is off for the bounded keyless journey. `npm install`, `npm run lock`, `npm test`, and `npm run demo` (demo-01) have run. DV-INSTALL, DV-LOCK, the default DV-TESTS suite, and the keyless DV-M8 demo command are no longer deferred. Hosted database, live providers, eval spend, Word/LibreOffice, browser walkthrough, Bolt import, and push remain deferred. The table below is the historical construction list.
+
 Dirty Mode (2026-10-24): construction source is authored and statically reviewed. No dependency install, application/demo, generator, evaluation, test suite, build, provider request, migration or deployment has executed.
 This file lists every check that could not be performed, why, and the exact later command or steps. Each milestone
 adds or extends rows. Run them in this order: **DV-INSTALL -> DV-LOCK -> DV-TESTS / DV-BUILD / DV-UI** (the lock must

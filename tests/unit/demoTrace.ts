@@ -47,7 +47,9 @@ export async function traceDemo(fixture: DemoFixture): Promise<MatterState> {
   expect(draft.clauses.map((c) => c.id)).toEqual(fixture.expected.after_answers.clause_ids);
   for (const text of fixture.expected.after_answers.markdown_contains) expect(draft.markdown).toContain(text);
   for (const text of fixture.expected.after_answers.markdown_excludes) expect(draft.markdown).not.toContain(text);
-  expect(buildDraft(resolved)).toEqual({ ok: false, reasons: ['library_unlocked'] });
+  const committed = buildDraft(resolved);
+  expect(committed.ok, committed.ok ? '' : committed.reasons.join(',')).toBe(true);
+  expect(buildDraft(resolved, { lock: { status: 'UNLOCKED', note: 'activation pending' } })).toEqual({ ok: false, reasons: ['library_unlocked'] });
   return resolved;
 }
 

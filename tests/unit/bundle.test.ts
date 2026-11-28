@@ -48,7 +48,9 @@ describe('M4 deterministic writer and bundle digest (source only)', () => {
     expect(bundleDigest({...b.manifest,app_version:'future'})).not.toBe(b.digest);
     expect(bundleDigest({...b.manifest,matter_id:'different'})).not.toBe(b.digest);
   });
-  it('is fail closed with the committed UNLOCKED sentinel', async () => {
-    expect(buildBundle(await resolvedDemo())).toMatchObject({ok:false,reasons:['library_unlocked']});
+  it('renders with the committed lock and stays fail closed for an UNLOCKED sentinel', async () => {
+    const state = await resolvedDemo();
+    expect(buildBundle(state).ok).toBe(true);
+    expect(buildBundle(state, { lock: { status: 'UNLOCKED', note: 'activation pending' } })).toMatchObject({ ok: false, reasons: ['library_unlocked'] });
   });
 });
