@@ -56,7 +56,7 @@ describe('extract-fields authorization and request boundary (SOURCE, not execute
 
 describe('atomic paid dispatch, conservative settlement, safe failures', () => {
   it('reserves full request including schema before one bounded dispatch; returns grounded next revision', async () => {
-    const h = harness(); const response = await handle(request(), h.deps), body = await response.json();
+    const h = harness(); const response = await handle(request(), h.deps), body = await response.json() as { revision: number; state: { revision: number }; ledger: { call_id: string } };
     expect(response.status).toBe(200); expect(body.revision).toBe(2); expect(body.state.revision).toBe(2); expect(body.ledger.call_id).toBe(CALL);
     expect(h.events).toEqual(['auth', 'read', 'reserve', 'dispatched', 'provider', 'settled', 'ledger', 'read']);
     expect(h.complete).toHaveBeenCalledTimes(1); expect(h.complete.mock.calls[0]).toBeDefined();
@@ -68,7 +68,7 @@ describe('atomic paid dispatch, conservative settlement, safe failures', () => {
     const h = harness(); h.deps.select = () => null;
     expect((await handle(request(), h.deps)).status).toBe(503); expect(h.deps.reserve).not.toHaveBeenCalled();
     h.deps.select = () => h.selection;
-    const response = await handle(request(), { ...h.deps, priceTable: { date: SYNTHETIC_PRICES.date, entries: [] } }); expect(response.status).toBe(503); expect((await response.json()).error.code).toBe('price_missing'); expect(h.complete).not.toHaveBeenCalled();
+    const response = await handle(request(), { ...h.deps, priceTable: { date: SYNTHETIC_PRICES.date, entries: [] } }); expect(response.status).toBe(503); expect((await response.json() as { error: { code: string } }).error.code).toBe('price_missing'); expect(h.complete).not.toHaveBeenCalled();
   });
   it.each(['reserved', 'dispatched', 'settled', 'unknown_after_dispatch', 'conflict', 'quota_exceeded'] as const)('never dispatches replay/admission status %s without dispatch true', async (status) => {
     const h = harness(); h.deps.reserve = vi.fn(async () => ({ status, dispatch: false }));

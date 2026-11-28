@@ -32,7 +32,8 @@ export async function loadDataset(root: string): Promise<{ manifest: Manifest; s
 }
 export async function freezeDataset(root: string, protocol: unknown): Promise<Manifest> {
   const { manifest } = await loadDataset(root); if (manifest.state !== 'generated') throw new Error('gold_already_frozen');
-  const { digest: _digest, ...body } = manifest;
+  const { digest, ...body } = manifest;
+  void digest;
   const frozen = { ...body, state: 'frozen' as const, protocol_hash: sha256Hex(canonicalJson(protocol)), frozen_at: new Date().toISOString() };
   return { ...frozen, digest: manifestDigest(frozen) };
 }

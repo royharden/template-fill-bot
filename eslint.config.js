@@ -15,7 +15,7 @@ export default tseslint.config(
       'no-restricted-syntax': [
         'error',
         { selector: 'TSEnumDeclaration', message: 'enum is not erasable; use a union of string literals.' },
-        { selector: 'TSModuleDeclaration', message: 'namespace is not erasable; use an ES module.' },
+        { selector: "TSModuleDeclaration[id.type='Identifier']", message: 'namespace is not erasable; use an ES module.' },
         { selector: 'TSParameterProperty', message: 'parameter properties are not erasable; assign fields explicitly.' },
       ],
     },

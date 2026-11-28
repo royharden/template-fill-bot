@@ -23,7 +23,7 @@ export function harness() {
     authenticate: vi.fn(async () => { events.push('auth'); return { id: OWNER }; }),
     readInput: vi.fn(async () => { events.push('read'); return { revision: 1, messages: [{ id: 'm1', text_normalised: 'Rent is £900 per month.' }] }; }),
     select: vi.fn(() => selection),
-    reserve: vi.fn(async (input) => { events.push('reserve'); return { status: 'reserved', dispatch: true, reserved_usd: input.maxCost }; }),
+    reserve: vi.fn(async (input) => { events.push('reserve'); return { status: 'reserved' as const, dispatch: true as const, reserved_usd: input.maxCost }; }),
     settle: vi.fn(async (_id, _actual, status) => { events.push(status); }),
     writeLedger: vi.fn(async (row) => { events.push('ledger'); rows.push(row); }), uuid: () => CALL,
   };
